@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A simple daily morning routine for sobriety: reading, meditation, today's actions and prayer. Entries stay private on your own phone.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Morning">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#9fc7e4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Morning routine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f8fb,#0e1822);--card:light-dark(#ffffff,#162330);--ink:light-dark(#13283a,#e6eef5);--mute:light-dark(#536a7d,#9db0c0);
+--line:light-dark(#d5e1ea,#2a3b4b);--acc:light-dark(#c8492a,#ff8a63);--done:light-dark(#2d6a4f,#7fd1a8);
+--sky1:light-dark(#9fc7e4,#1b2c4a);--sky2:light-dark(#ffd2b0,#5a3a4e);--hill:light-dark(#3f6d84,#0b1520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,button,label,.ui,input,select{font-family:Outfit,system-ui,sans-serif}
+header{position:relative;color:#fff}
+header svg{display:block;width:100%;height:clamp(200px,34vh,300px)}
+.head{position:absolute;inset:auto 0 0 0;padding:0 20px 22px;max-width:760px;margin:auto}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0;text-shadow:0 1px 8px #0006}
+.sub{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px;font-family:Outfit,sans-serif;font-size:16px;text-shadow:0 1px 6px #0007}
+.sub button{background:#ffffff2e;color:#fff;border:0;border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.sub button:disabled{opacity:.35}
+main{max-width:760px;margin:auto;padding:16px max(16px,env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.prog{display:flex;gap:6px;margin:6px 0 18px}
+.prog span{flex:1;height:8px;border-radius:9px;background:var(--line)}
+.prog span.on{background:var(--acc)}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+section.is-done{border-color:var(--done)}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.num{font:700 15px Outfit,sans-serif;color:var(--acc)}
+h2{font-size:24px;line-height:1.15;margin:2px 0 0}
+.tick{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;cursor:pointer;padding:8px 14px;border-radius:99px;border:2px solid var(--line);min-height:44px;flex:none}
+.tick input{width:22px;height:22px;accent-color:var(--done);margin:0}
+.is-done .tick{border-color:var(--done);color:var(--done)}
+p.hint{color:var(--mute);margin:10px 0}
+a{color:var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.links a{font:600 15px Outfit,sans-serif;text-decoration:none;border:1.5px solid var(--acc);padding:9px 14px;border-radius:99px}
+textarea,input[type=text]{width:100%;font:17px/1.55 "Source Serif 4",Georgia,serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}
+textarea.read{min-height:180px}
+textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:1px}
+label.f{display:block;font-size:15px;font-weight:600;margin:14px 0 6px;color:var(--mute)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.seg button{flex:1;min-height:44px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff}
+ul.acts{list-style:none;margin:12px 0;padding:0}
+ul.acts li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.acts li span{flex:1}
+ul.acts li.got span{text-decoration:line-through;color:var(--mute)}
+ul.acts input[type=checkbox]{width:22px;height:22px;accent-color:var(--done);flex:none}
+.x{border:0;background:none;color:var(--mute);font-size:22px;width:44px;height:44px;cursor:pointer;flex:none}
+.add{display:flex;gap:8px}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-size:16px;font-weight:600;cursor:pointer;flex:none}
+.btn.ghost{background:none;color:var(--acc);border:1.5px solid var(--acc)}
+.prayer{white-space:pre-wrap;font-style:italic;border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.save{font:14px Outfit,sans-serif;color:var(--mute);min-height:20px;text-align:center}
+.week{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
+.week div{flex:1;text-align:center;font:13px Outfit,sans-serif;color:var(--mute)}
+.week b{display:block;height:34px;border-radius:10px;background:var(--line);margin-bottom:4px;position:relative;overflow:hidden}
+.week b i{position:absolute;inset:auto 0 0 0;background:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.where{font:14px Outfit,sans-serif;color:var(--mute);margin:0 0 6px}
+.share .opts{display:grid;gap:4px;margin:10px 0}
+.share .opts label{display:flex;gap:10px;align-items:center;min-height:40px;font:16px Outfit,sans-serif;cursor:pointer}
+.share .opts input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.share img{display:block;width:100%;max-width:420px;margin:14px auto;border-radius:12px;border:1px solid var(--line)}
+.share .msg{font:15px Outfit,sans-serif;color:var(--mute);min-height:22px;margin-top:8px}
+#sun{transition:transform .9s ease}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<rect width="800" height="300" fill="url(#sky)"/>
+<g id="sun"><circle cx="560" cy="250" r="46" fill="#ffb067"/><circle cx="560" cy="250" r="70" fill="#ffb067" opacity=".25"/></g>
+<path d="M0 230 Q160 190 320 222 T640 214 T800 205 V300 H0Z" fill="var(--hill)" opacity=".75"/>
+<path d="M0 262 Q220 232 430 258 T800 248 V300 H0Z" fill="var(--hill)"/>
+</svg>
+<div class="head">
+<h1>Morning routine</h1>
+<div class="sub"><button id="prev" aria-label="Previous day">‹</button><span id="date"></span><button id="next" aria-label="Next day">›</button></div>
+</div>
+</header>
+<main>
+<p class="where" id="where">Your entries stay private, saved only on this device. Each day is erased after 30 days. Your everyday prayer stays.</p>
+<div class="prog" id="prog" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<section id="s0">
+<div class="top"><div><div class="num">Step 1</div><h2>On awakening</h2></div>
+<label class="tick"><input type="checkbox" data-step="0"> Done</label></div>
+<div class="links"><a href="https://www.aa.org/sites/default/files/2021-11/en_bigbook_chapt6.pdf" target="_blank" rel="noopener">Read Big Book, page 86</a></div>
+</section>
+
+<section id="s1">
+<div class="top"><div><div class="num">Step 2</div><h2>Meditate</h2></div>
+<label class="tick"><input type="checkbox" data-step="1"> Done</label></div>
+<div class="seg" role="group" aria-label="What to meditate on"><button id="srcAA">Daily Reflection</button><button id="srcOwn">Something I’m reading</button></div>
+<div id="aaBox"><div class="links"><a href="https://www.aa.org/daily-reflection" target="_blank" rel="noopener">Open today’s Daily Reflection</a></div></div>
+<div id="ownBox" hidden><label class="f" for="medSource">Book or source</label><input type="text" id="medSource" placeholder="Title and author"></div>
+<label class="f" for="medText">The passage or quote</label>
+<textarea id="medText" placeholder="Paste or type what you’re sitting with today"></textarea>
+<label class="f" for="medNote">My meditation</label>
+<textarea id="medNote" placeholder="What it says to me, and how it fits my recovery today"></textarea>
+</section>
+
+<section id="s2">
+<div class="top"><div><div class="num">Step 3</div><h2>Putting it into action</h2></div>
+<label class="tick"><input type="checkbox" data-step="2"> Done</label></div>
+<p class="hint">What I’ll do today to work my program and live out this reflection.</p>
+<ul class="acts" id="acts"></ul>
+<form class="add" id="addForm"><input type="text" id="actIn" placeholder="Call my sponsor, go to the noon meeting…" autocomplete="off"><button class="btn" type="submit">Add</button></form>
+</section>
+
+<section id="s3">
+<div class="top"><div><div class="num">Step 4</div><h2>Prayer</h2></div>
+<label class="tick"><input type="checkbox" data-step="3"> Done</label></div>
+<label class="f">My everyday prayer</label>
+<div class="prayer" id="prayerView"></div>
+<div id="prayerEdit" hidden><textarea id="prayerText" class="read" placeholder="Write the prayer you say every morning"></textarea></div>
+<div class="row"><button class="btn ghost" id="prayerBtn">Edit my prayer</button></div>
+<label class="f" for="prayerAdd">Today I also pray for</label>
+<textarea id="prayerAdd" placeholder="People, situations, and what I need help with today"></textarea>
+</section>
+
+<section class="share" id="shareBox">
+<h2>Share this morning</h2>
+<p class="hint">Makes a picture of this day that opens right in a text thread, for your sponsor and your sober brothers.</p>
+<label class="f" for="shareName">Your name on it</label>
+<input type="text" id="shareName" placeholder="First name" autocomplete="given-name">
+<div class="opts">
+<label><input type="checkbox" id="incMed" checked> My meditation: the passage and my thoughts</label>
+<label><input type="checkbox" id="incActs" checked> Putting it into action</label>
+<label><input type="checkbox" id="incPray"> Today I also pray for</label>
+</div>
+<div class="row"><button class="btn" id="shareBtn" hidden>Share as image</button><button class="btn ghost" id="copyBtn">Copy as text</button></div>
+<div class="msg" id="shareMsg" role="status"></div>
+<img id="sharePrev" alt="Preview of the image to share" hidden>
+</section>
+
+<section>
+<h2>This week</h2>
+<div class="week" id="week"></div>
+</section>
+<div class="save" id="save" role="status"></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=key(new Date());
+let cur=today, day=null, cfg={prayer:'',awake:'',name:''}, days={};
+const blank=()=>({steps:[false,false,false,false],src:'aa',medSource:'',medText:'',medNote:'',awakeNote:'',acts:[],prayerAdd:''});
+const LS='morningRoutine.v1';
+const local=()=>{try{return JSON.parse(localStorage.getItem(LS))||{cfg:{},days:{}}}catch(e){return{cfg:{},days:{}}}};
+const saveLocal=()=>{try{const l=local();l.cfg=cfg;l.days[cur]=day;localStorage.setItem(LS,JSON.stringify(l))}catch(e){}};
+{const l=local();cfg=Object.assign(cfg,l.cfg);days=l.days||{};day=days[cur]||blank()}
+
+const toDate=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const shift=(k,n)=>{const d=toDate(k);d.setDate(d.getDate()+n);return key(d)};
+const KEEP=30, oldest=shift(today,-(KEEP-1));
+{try{const l=local();let gone=0;for(const k of Object.keys(l.days||{}))if(k<oldest){delete l.days[k];delete days[k];gone++}if(gone)localStorage.setItem(LS,JSON.stringify(l))}catch(e){}}
+const fields=['medSource','medText','medNote','prayerAdd'];
+
+function render(){
+  const d=toDate(cur);
+  $('date').textContent=(cur===today?'Today, ':'')+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  $('next').disabled=cur>=today;$('prev').disabled=cur<=oldest;
+  fields.forEach(f=>{if(document.activeElement!==$(f))$(f).value=day[f]||''});
+  if(document.activeElement!==$('prayerText'))$('prayerText').value=cfg.prayer||'';
+  if(document.activeElement!==$('shareName'))$('shareName').value=cfg.name||'';
+  if(!$('sharePrev').hidden)preview();
+  $('prayerView').textContent=cfg.prayer||'Tap “Edit my prayer” to write the prayer you say every day.';
+  document.querySelectorAll('[data-step]').forEach(c=>{const i=+c.dataset.step;c.checked=day.steps[i];$('s'+i).classList.toggle('is-done',day.steps[i])});
+  const n=day.steps.filter(Boolean).length;
+  [...$('prog').children].forEach((s,i)=>s.classList.toggle('on',i<n));
+  $('sun').style.transform='translateY('+(-n*38)+'px)';
+  $('srcAA').classList.toggle('on',day.src==='aa');$('srcOwn').classList.toggle('on',day.src!=='aa');
+  $('aaBox').hidden=day.src!=='aa';$('ownBox').hidden=day.src==='aa';
+  renderActs();renderWeek();
+}
+function renderActs(){
+  const ul=$('acts');ul.textContent='';
+  day.acts.forEach((a,i)=>{
+    const li=document.createElement('li');li.className=a.done?'got':'';
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=a.done;cb.setAttribute('aria-label','Done: '+a.t);
+    cb.addEventListener('change',()=>{a.done=cb.checked;changed();renderActs()});
+    const sp=document.createElement('span');sp.textContent=a.t;
+    const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Remove '+a.t);
+    x.addEventListener('click',()=>{day.acts.splice(i,1);changed();renderActs()});
+    li.append(cb,sp,x);ul.append(li);
+  });
+}
+function renderWeek(){
+  const w=$('week');w.textContent='';
+  for(let i=6;i>=0;i--){
+    const k=shift(today,-i),dd=k===cur?day:days[k],n=dd?dd.steps.filter(Boolean).length:0;
+    const c=document.createElement('div'),b=document.createElement('b'),f=document.createElement('i');
+    f.style.height=(n*25)+'%';b.append(f);c.append(b,toDate(k).toLocaleDateString(undefined,{weekday:'short'}));
+    c.title=n+' of 4 steps';w.append(c);
+  }
+}
+let t=null;
+function changed(){days[cur]=day;saveLocal();$('save').textContent='Saving…';clearTimeout(t);t=setTimeout(()=>{$('save').textContent='Saved on this device'},400);renderWeek()}
+fields.forEach(f=>$(f).addEventListener('input',()=>{day[f]=$(f).value;changed()}));
+$('prayerText').addEventListener('input',()=>{cfg.prayer=$('prayerText').value;$('prayerView').textContent=cfg.prayer;changed()});
+$('prayerBtn').addEventListener('click',()=>{const e=$('prayerEdit').hidden;$('prayerEdit').hidden=!e;$('prayerView').hidden=e;$('prayerBtn').textContent=e?'Done editing':'Edit my prayer';if(e)$('prayerText').focus();else render()});
+document.querySelectorAll('[data-step]').forEach(c=>c.addEventListener('change',()=>{day.steps[+c.dataset.step]=c.checked;changed();render()}));
+$('srcAA').addEventListener('click',()=>{day.src='aa';changed();render()});
+$('srcOwn').addEventListener('click',()=>{day.src='own';changed();render()});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const v=$('actIn').value.trim();if(!v)return;day.acts.push({t:v,done:false});$('actIn').value='';changed();renderActs()});
+async function go(k){cur=k;day=days[k]?Object.assign(blank(),JSON.parse(JSON.stringify(days[k]))):blank();render()}
+$('prev').addEventListener('click',()=>{if(cur>oldest)go(shift(cur,-1))});
+$('next').addEventListener('click',()=>{if(cur<today)go(shift(cur,1))});
+
+/* ---- share as image ---- */
+const clean=v=>String(v||'').replace(/\r/g,'').trim();
+function parts(){
+  const d=toDate(cur),out={date:d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),name:clean(cfg.name),sec:[]};
+  if($('incMed').checked){
+    const src=day.src==='aa'?'AA Daily Reflection':(clean(day.medSource)||'My reading');
+    if(clean(day.medText)||clean(day.medNote))out.sec.push({h:'Meditation',sub:src,quote:clean(day.medText),body:clean(day.medNote),bodyLabel:'My thoughts'});
+  }
+  if($('incActs').checked&&day.acts.length)out.sec.push({h:'Putting it into action',list:day.acts.map(a=>({t:clean(a.t),done:a.done}))});
+  if($('incPray').checked&&clean(day.prayerAdd))out.sec.push({h:'Today I also pray for',body:clean(day.prayerAdd)});
+  return out;
+}
+function asText(p){
+  let t='Morning routine · '+p.date+(p.name?' · '+p.name:'')+'\n';
+  p.sec.forEach(s=>{t+='\n'+s.h.toUpperCase()+(s.sub?' ('+s.sub+')':'')+'\n';if(s.quote)t+='"'+s.quote+'"\n';if(s.body)t+=(s.bodyLabel?'\n'+s.bodyLabel+':\n':'')+s.body+'\n';if(s.list)s.list.forEach(a=>t+=(a.done?'✓ ':'• ')+a.t+'\n')});
+  return t.trim();
+}
+function wrap(c,text,maxW){
+  const lines=[];
+  text.split('\n').forEach(par=>{
+    if(!par.trim()){lines.push('');return}
+    let line='';
+    par.split(/\s+/).forEach(w=>{
+      while(c.measureText(w).width>maxW){let k=w.length;while(k>1&&c.measureText(w.slice(0,k)).width>maxW)k--;if(line){lines.push(line);line=''}lines.push(w.slice(0,k));w=w.slice(k)}
+      const tr=line?line+' '+w:w;
+      if(c.measureText(tr).width>maxW&&line){lines.push(line);line=w}else line=tr;
+    });
+    lines.push(line);
+  });
+  return lines;
+}
+async function drawImage(p){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,M=80,IW=W-2*M,cv=document.createElement('canvas'),c=cv.getContext('2d');
+  const F={h:'700 30px Outfit, system-ui, sans-serif',sub:'400 28px Outfit, system-ui, sans-serif',q:'italic 400 36px "Source Serif 4", Georgia, serif',b:'400 34px "Source Serif 4", Georgia, serif',lab:'600 26px Outfit, system-ui, sans-serif'};
+  const C={ink:'#13283a',mute:'#536a7d',acc:'#c8492a',line:'#e3d9cf',bg:'#fffaf5',done:'#2d6a4f'};
+  const ops=[];let y=330;
+  const text=(font,color,str,x,maxW,lh)=>{c.font=font;wrap(c,str,maxW).forEach(l=>{ops.push({t:l,font,color,x,y:y});y+=l?lh:lh*0.6})};
+  p.sec.forEach((s,i)=>{
+    if(i){ops.push({rule:y+10});y+=64}
+    text(F.h,C.acc,s.h,M,IW,44);
+    if(s.sub){y+=2;text(F.sub,C.mute,s.sub,M,IW,38)}
+    y+=18;
+    if(s.quote){const y0=y-34;text(F.q,C.ink,s.quote,M+34,IW-34,52);ops.push({bar:[M,y0,y-y0-14]});y+=22}
+    if(s.body){if(s.bodyLabel&&s.quote){text(F.lab,C.mute,s.bodyLabel,M,IW,40);y+=6}text(F.b,C.ink,s.body,M,IW,50)}
+    if(s.list)s.list.forEach(a=>{ops.push({dot:[M+12,y-12,a.done]});text(F.b,a.done?C.mute:C.ink,a.t,M+48,IW-48,50);y+=10});
+  });
+  if(!p.sec.length){text(F.b,C.mute,'Nothing written for this morning yet.',M,IW,50)}
+  const H=Math.max(y+110,800);
+  cv.width=W;cv.height=H;
+  c.fillStyle=C.bg;c.fillRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,0,250);g.addColorStop(0,'#9fc7e4');g.addColorStop(1,'#ffd2b0');c.fillStyle=g;c.fillRect(0,0,W,250);
+  c.fillStyle='#ffb067';c.beginPath();c.arc(W-190,250,92,Math.PI,0);c.fill();
+  c.fillStyle='#3f6d84';c.beginPath();c.moveTo(0,215);c.quadraticCurveTo(300,170,620,210);c.quadraticCurveTo(860,238,W,196);c.lineTo(W,250);c.lineTo(0,250);c.fill();
+  c.fillStyle='#fff';c.font='600 30px Outfit, system-ui, sans-serif';c.fillText('Morning routine'+(p.name?' · '+p.name:''),M,78);
+  c.font='700 52px Outfit, system-ui, sans-serif';c.fillText(p.date,M,140,IW);
+  ops.forEach(o=>{
+    if(o.rule){c.fillStyle=C.line;c.fillRect(M,o.rule,IW,2)}
+    else if(o.bar){c.fillStyle=C.acc;c.fillRect(o.bar[0],o.bar[1],6,o.bar[2])}
+    else if(o.dot){c.beginPath();c.arc(o.dot[0],o.dot[1],12,0,Math.PI*2);if(o.dot[2]){c.fillStyle=C.done;c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.moveTo(o.dot[0]-6,o.dot[1]);c.lineTo(o.dot[0]-1,o.dot[1]+5);c.lineTo(o.dot[0]+7,o.dot[1]-5);c.stroke()}else{c.strokeStyle=C.acc;c.lineWidth=3;c.stroke()}}
+    else{c.font=o.font;c.fillStyle=o.color;c.fillText(o.t,o.x,o.y)}
+  });
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+let prevUrl=null;
+async function preview(){
+  const b=await drawImage(parts());if(!b)return null;
+  if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=URL.createObjectURL(b);$('sharePrev').src=prevUrl;$('sharePrev').hidden=false;return b;
+}
+$('shareName').addEventListener('input',()=>{cfg.name=$('shareName').value;changed()});
+['incMed','incActs','incPray'].forEach(i=>$(i).addEventListener('change',preview));
+$('shareBtn').hidden=false;
+$('shareBtn').addEventListener('click',async()=>{
+  const msg=$('shareMsg');msg.textContent='Making the picture…';
+  const b=await preview();if(!b){msg.textContent='Could not draw the picture.';return}
+  const f=new File([b],'Morning '+cur+'.png',{type:'image/png'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});msg.textContent='';return}
+  }catch(e){if(e&&e.name==='AbortError'){msg.textContent='';return}}
+  const a=document.createElement('a');a.href=prevUrl;a.download=f.name;document.body.append(a);a.click();a.remove();
+  msg.textContent='Saved. You can also press and hold the picture below to share it.';
+});
+$('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(asText(parts()));$('shareMsg').textContent='Copied. Paste it into a text.'}catch(e){$('shareMsg').textContent='Copy isn’t allowed here.'}
+});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
